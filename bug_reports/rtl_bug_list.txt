@@ -1,4 +1,80 @@
-Bug: AHB-to-APB Bridge Hangs After HRESETn Is Asserted During an APB Transfer
+AHB-Lite to APB Bridge - RTL Bug List
+=====================================
+
+Bug 1: HRESP Remains HIGH After ERROR Response
+Bug 2: AHB-to-APB Bridge Drops Pipelined AHB Transfers
+Bug 3: AHB-to-APB Bridge Hangs After HRESETn Is Asserted During an APB Transfer
+
+
+------------------------------------------------------------------------------
+Bug 1: HRESP Remains HIGH After ERROR Response
+------------------------------------------------------------------------------
+
+Bug Description:
+
+When an AHB transaction receives an ERROR response, the bridge correctly
+asserts HRESP for the required two-cycle ERROR response. However, after the
+ERROR response completes, HRESP is not deasserted and remains HIGH.
+
+Expected Behaviour:
+
+HRESP should remain HIGH only during the two-cycle ERROR response.
+
+After the ERROR response completes, HRESP should be deasserted LOW.
+
+Subsequent successful transactions should receive an OKAY response (HRESP = 0).
+
+Actual Behaviour:
+
+HRESP is correctly asserted during the two-cycle ERROR response.
+
+After the ERROR response completes, HRESP remains HIGH.
+
+Subsequent successful transactions are incorrectly indicated as ERROR
+responses.
+
+
+------------------------------------------------------------------------------
+Bug 2: AHB-to-APB Bridge Drops Pipelined AHB Transfers
+------------------------------------------------------------------------------
+
+Bug Description:
+
+When a new AHB address phase is accepted on the same HCLK edge that completes
+the previous transfer, the bridge fails to capture the incoming address and
+control information.
+
+As a result, the new transfer is not forwarded to the APB interface. However,
+the AHB master receives an OKAY response even though the corresponding APB
+transaction was never executed.
+
+Expected Behaviour:
+
+The bridge should capture the new address and control information when a
+valid AHB transfer is accepted.
+
+Back-to-back pipelined AHB transfers should be handled without dropping any
+transactions.
+
+HREADYOUT should remain LOW until the corresponding APB transfer completes.
+
+The correct response and read data should be returned for each transfer.
+
+Actual Behaviour:
+
+The incoming pipelined AHB transfer is not captured when the previous transfer
+completes.
+
+No corresponding APB transaction is generated for the new address.
+
+The AHB master receives an OKAY response despite the transfer being dropped.
+
+For read transactions, stale data from the previous transfer is returned.
+
+
+------------------------------------------------------------------------------
+Bug 3: AHB-to-APB Bridge Hangs After HRESETn Is Asserted During an APB Transfer
+------------------------------------------------------------------------------
 
 Module: CDC_REQUEST.v (request/response toggle handshake)
 Seen in: ahb2apb_hreset_mid_transfer_test (seeds 1, 2, 3 - fails every time)
