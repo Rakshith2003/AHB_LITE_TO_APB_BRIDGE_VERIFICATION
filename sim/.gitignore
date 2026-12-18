@@ -9,3 +9,14 @@
 *.simvision/*
 *INCA_libs/*
 *.shm*
+# VCS build/run artifacts
+simv
+simv.daidir/
+simv.vdb/
+csrc/
+vc_hdrs.h
+ucli.key
+*.vpd
+*.fsdb
+.fsm.sch.verilog.xml
+urgReport/

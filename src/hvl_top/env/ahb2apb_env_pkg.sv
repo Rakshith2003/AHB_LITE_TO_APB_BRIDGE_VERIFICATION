@@ -1,34 +1,26 @@
 `ifndef AHB2APB_ENV_PKG_INCLUDED_
 `define AHB2APB_ENV_PKG_INCLUDED_
 
-//--------------------------------------------------------------------------------------------
-// Package: ahb2apb_env_pkg
-// Includes all the files related to apb env
-//--------------------------------------------------------------------------------------------
+// Environment package
 package ahb2apb_env_pkg;
-  
-  //-------------------------------------------------------
-  // Importing uvm packages
-  //-------------------------------------------------------
+
   `include "uvm_macros.svh"
   import uvm_pkg::*;
 
-  //-------------------------------------------------------
-  // Importing the required packages
-  //-------------------------------------------------------
+  import apb_global_pkg::*;
   import ahb2apb_global_pkg::*;
   import ahb_master_pkg::*;
   import apb_slave_pkg::*;
 
-  //-------------------------------------------------------
-  // Including the required files
-  //-------------------------------------------------------
+  // One bit per APB slave (used for per-slave scoreboard settings)
+  typedef bit [NO_OF_SLAVES-1:0] slave_mask_t;
+
   `include "ahb2apb_env_config.sv"
   `include "ahb2apb_virtual_sequencer.sv"
   `include "ahb2apb_scoreboard.sv"
+  `include "ahb2apb_subscriber.sv"
   `include "ahb2apb_env.sv"
 
 endpackage : ahb2apb_env_pkg
 
 `endif
-

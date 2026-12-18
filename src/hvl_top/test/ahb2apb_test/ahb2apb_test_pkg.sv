@@ -1,36 +1,53 @@
 `ifndef AHB2APB_TEST_PKG_INCLUDED_
 `define AHB2APB_TEST_PKG_INCLUDED_
 
-//-----------------------------------------------------------------------------------------
-// Package: ahb2apb base_test
-//  Includes all the files written to run the simulation
-//--------------------------------------------------------------------------------------------
+// Test package
 package ahb2apb_test_pkg;
 
-  //-------------------------------------------------------
-  // Import uvm package
-  //-------------------------------------------------------
   `include "uvm_macros.svh"
   import uvm_pkg::*;
 
-  //-------------------------------------------------------
-  // Importing the required packages
-  //-------------------------------------------------------
+  import apb_global_pkg::*;
   import ahb2apb_global_pkg::*;
-  import ahb2apb_master_pkg::*;
+  import ahb_master_pkg::*;
   import apb_slave_pkg::*;
   import ahb2apb_env_pkg::*;
   import ahb_master_seq_pkg::*;
   import apb_slave_seq_pkg::*;
   import ahb2apb_virtual_seq_pkg::*;
-  
-  //-------------------------------------------------------
-  // Including the base_test files
-  //-------------------------------------------------------
+
   `include "ahb2apb_base_test.sv"
-  `include "ahb2apb_8b_write_test.sv"
+  `include "ahb2apb_byte_write_test.sv"
+  `include "ahb2apb_byte_read_test.sv"
+  `include "ahb2apb_halfword_write_test.sv"
+  `include "ahb2apb_halfword_read_test.sv"
+  `include "ahb2apb_word_write_test.sv"
+  `include "ahb2apb_word_read_test.sv"
+  `include "ahb2apb_pslverr_write_test.sv"
+  `include "ahb2apb_pslverr_read_test.sv"
+  `include "ahb2apb_decode_error_write_test.sv"
+  `include "ahb2apb_decode_error_read_test.sv"
+  `include "ahb2apb_timeout_write_test.sv"
+  `include "ahb2apb_timeout_read_test.sv"
+  `include "ahb2apb_multi_transfer_test.sv"
+  `include "ahb2apb_back_to_back_test.sv"
+  `include "ahb2apb_misaligned_write_test.sv"
+  `include "ahb2apb_misaligned_read_test.sv"
+  `include "ahb2apb_unsupported_hsize_write_test.sv"
+  `include "ahb2apb_unsupported_hsize_read_test.sv"
+  `include "ahb2apb_error_then_okay_test.sv"
+  `include "ahb2apb_timeout_boundary_test.sv"
+  `include "ahb2apb_address_boundary_test.sv"
+  `include "ahb2apb_no_transfer_test.sv"
+  `include "ahb2apb_hreset_mid_transfer_test.sv"
+  `include "ahb2apb_preset_mid_transfer_test.sv"
+  `include "ahb2apb_preset_mid_second_transfer_test.sv"
+  `include "ahb2apb_incr_burst_test.sv"
+  `include "ahb2apb_incr_burst_busy_test.sv"
+  `include "ahb2apb_back_to_back_error_test.sv"
+  `include "ahb2apb_write_read_memory_test.sv"
+  `include "ahb2apb_random_stress_test.sv"
 
 endpackage : ahb2apb_test_pkg
 
 `endif
-

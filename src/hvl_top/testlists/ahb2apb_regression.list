@@ -1,0 +1,59 @@
+# Regression list for the AHB-Lite to APB bridge
+# One test per line. Lines starting with '#' are comments.
+# Run one test : make simulate test=<name> seed=<n>   (from sim/synopsys_sim)
+# Extra runtime knobs go in plusargs="..." (see the notes at the end).
+
+# ---------------- Normal single transfers ----------------
+ahb2apb_byte_write_test
+ahb2apb_byte_read_test
+ahb2apb_halfword_write_test
+ahb2apb_halfword_read_test
+ahb2apb_word_write_test
+ahb2apb_word_read_test
+
+# ---------------- Error paths ----------------
+ahb2apb_pslverr_write_test
+ahb2apb_pslverr_read_test
+ahb2apb_decode_error_write_test
+ahb2apb_decode_error_read_test
+ahb2apb_timeout_write_test
+ahb2apb_timeout_read_test
+ahb2apb_timeout_boundary_test
+ahb2apb_error_then_okay_test
+
+# ---------------- Address map / bus protocol ----------------
+ahb2apb_address_boundary_test
+ahb2apb_no_transfer_test
+ahb2apb_misaligned_write_test
+ahb2apb_misaligned_read_test
+ahb2apb_unsupported_hsize_write_test
+ahb2apb_unsupported_hsize_read_test
+
+# ---------------- Multiple / pipelined transfers ----------------
+ahb2apb_multi_transfer_test
+ahb2apb_back_to_back_test
+ahb2apb_back_to_back_error_test
+ahb2apb_incr_burst_test
+ahb2apb_incr_burst_busy_test
+
+# ---------------- Data integrity ----------------
+ahb2apb_write_read_memory_test
+
+# ---------------- Reset ----------------
+ahb2apb_hreset_mid_transfer_test
+ahb2apb_preset_mid_transfer_test
+
+# ---------------- Random stress ----------------
+ahb2apb_random_stress_test
+
+# ---------------- Notes : runtime plusargs ----------------
+# Clock ratio (any test, e.g. multi_transfer / write_read_memory / random_stress):
+#   plusargs="+HCLK_PERIOD_NS=10 +PCLK_PERIOD_NS=10"
+#   plusargs="+HCLK_PERIOD_NS=10 +PCLK_PERIOD_NS=4"
+#   plusargs="+HCLK_PERIOD_NS=10 +PCLK_PERIOD_NS=37"
+#   plusargs="+HCLK_PERIOD_NS=10 +PCLK_PERIOD_NS=17 +PCLK_PHASE_NS=3.3"
+#   plusargs="+HCLK_PERIOD_NS=7.3 +PCLK_PERIOD_NS=23.1 +PCLK_PHASE_NS=1.7"
+# Random stress mix (defaults B2B_PCT=30 ERR_PCT=10 UNMAPPED_PCT=5, NUM_TX random 150..250):
+#   plusargs="+B2B_PCT=0 +ERR_PCT=0 +UNMAPPED_PCT=0"     legal traffic only
+#   plusargs="+B2B_PCT=0 +ERR_PCT=15 +UNMAPPED_PCT=5"    errors, no pipelining
+#   plusargs="+B2B_PCT=40 +ERR_PCT=0 +UNMAPPED_PCT=0"    pipelining, no errors
